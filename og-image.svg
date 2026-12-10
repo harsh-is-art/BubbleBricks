@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">BubbleBricks: modular interior panels from recovered bubble wrap (concept)</title>
+  <desc id="ogDesc">Warm paper background with an ink wordmark, a lime highlight, and a grid of outlined bubbles on the right.</desc>
+  <defs>
+    <linearGradient id="ogPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8F4EA"/>
+      <stop offset="1" stop-color="#EFE8D8"/>
+    </linearGradient>
+    <radialGradient id="ogWash" cx="82%" cy="18%" r="62%">
+      <stop offset="0" stop-color="#DCF75F" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#DCF75F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ogBubble" cx="32%" cy="28%" r="74%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset=".18" stop-color="#EDFFA6" stop-opacity=".9"/>
+      <stop offset=".62" stop-color="#DCF75F" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#B9D63A" stop-opacity=".9"/>
+    </radialGradient>
+    <pattern id="ogGrid" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="translate(0 0)">
+      <circle cx="42" cy="42" r="26" fill="none" stroke="#11170F" stroke-opacity=".16" stroke-width="1.5"/>
+      <circle cx="42" cy="42" r="26" fill="url(#ogBubble)" fill-opacity=".22"/>
+    </pattern>
+    <clipPath id="ogClip"><rect width="1200" height="630"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#ogClip)">
+    <rect width="1200" height="630" fill="url(#ogPaper)"/>
+    <rect width="1200" height="630" fill="url(#ogWash)"/>
+
+    <g opacity=".85" transform="translate(742 -28)">
+      <rect width="520" height="700" fill="url(#ogGrid)"/>
+    </g>
+
+    <g transform="translate(72 84)">
+      <rect x="0" y="0" width="404" height="46" rx="23" fill="none" stroke="#11170F" stroke-width="1.5"/>
+      <circle cx="26" cy="23" r="5" fill="#11170F"/>
+      <text x="44" y="30" fill="#11170F" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2.4">REUSE-LED PANEL CONCEPT</text>
+    </g>
+
+    <text x="70" y="304" fill="#11170F" font-family="Segoe UI, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-5">BubbleBricks</text>
+
+    <text x="76" y="380" fill="#3B443A" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="400">Modular interior panels from selected, recovered bubble wrap.</text>
+
+    <g transform="translate(72 438)">
+      <rect x="0" y="0" width="596" height="62" rx="6" fill="#DCF75F"/>
+      <text x="26" y="39" fill="#11170F" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600">A reuse-led panel concept, built around testing.</text>
+    </g>
+
+    <path d="M72 546 H1128" stroke="#11170F" stroke-opacity=".22" stroke-width="1"/>
+    <text x="72" y="586" fill="#11170F" fill-opacity=".72" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2.6">NO VALIDATED PROTOTYPE PERFORMANCE IS CLAIMED YET.</text>
+    <text x="1128" y="586" fill="#11170F" fill-opacity=".55" font-family="Segoe UI, Arial, sans-serif" font-size="16" letter-spacing="2" text-anchor="end">bubblebricks · concept</text>
+  </g>
+</svg>

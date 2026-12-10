@@ -1,0 +1,743 @@
+<!-- made by harsh -->
+<!DOCTYPE html>
+<html lang="en" data-state="idle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BubbleBricks: modular interior panels from recovered bubble wrap</title>
+<meta name="description" content="BubbleBricks creates modular interior panels made from selected recovered bubble wrap. Explore our unit economics, wall-area estimator, and validation plan.">
+<meta name="theme-color" content="#F6F2E7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BubbleBricks: modular interior panels from recovered bubble wrap">
+<meta property="og:description" content="Modular interior panels made from selected recovered bubble wrap.">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BubbleBricks: modular interior panels from recovered bubble wrap.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Google Fonts, inlined instead of a render-blocking stylesheet request.
+   Same families and font-display: swap as the brief. The woff2 URLs are pinned
+   to the desktop-variant latin subsets, which resolve for every user agent, so
+   preload and @font-face share one request. Inlining removes a ~650 ms
+   third-party hop from the critical path. The Google CSS route is recorded in
+   README.md; if these URLs ever stop resolving, the documented fallback stacks
+   take over and the page stays readable. */
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-x.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<link rel="preload" href="assets/hero-bubble-wrap.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/styles.css">
+<noscript>
+  <style>
+    .preloader { display: none; }
+    .hero-title .word > span,
+    .hero-fade,
+    .reveal,
+    .reveal-head { opacity: 1; transform: none; filter: none; clip-path: none; }
+    .section-rule,
+    .stat-rule { transform: scaleX(1); }
+  </style>
+</noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "BubbleBricks",
+  "description": "Modular interior panels made from selected recovered bubble wrap."
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="js/app.js"></script>
+<script defer src="js/estimator.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true"><div class="bg-drift"></div></div>
+<div class="grain" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <filter id="grainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grainFilter)"></rect>
+  </svg>
+</div>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-bubble">
+      <span class="preloader-fill" id="preloaderFill"></span>
+      <span class="preloader-ring"></span>
+    </div>
+    <div class="preloader-count" id="preloaderCount">0</div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-dot" id="cursorDot"></span>
+  <span class="cursor-ring" id="cursorRing"></span>
+</div>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner container">
+    <a class="wordmark" href="#top" aria-label="BubbleBricks home">
+      <span class="wordmark-text" aria-hidden="true"><span class="wordmark-b">B</span>ubble<span class="wordmark-b">B</span>ricks</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#problem" data-section="problem">Problem</a>
+      <a href="#solution" data-section="solution">Solution</a>
+      <a href="#process" data-section="process">Process</a>
+      <a href="#model" data-section="model">Model</a>
+      <a href="#estimator" data-section="estimator">Estimate</a>
+      <a href="#team" data-section="team">Team</a>
+      <a href="#validation" data-section="validation">Validation</a>
+      <a href="pop.html">Mini Game</a>
+      <span class="nav-dot" id="navDot" aria-hidden="true"></span>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileSheet" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
+  <a href="#problem" style="--i:0">Problem</a>
+  <a href="#solution" style="--i:1">Solution</a>
+  <a href="#process" style="--i:2">Process</a>
+  <a href="#model" style="--i:3">Model</a>
+  <a href="#estimator" style="--i:4">Estimate</a>
+  <a href="#team" style="--i:5">Team</a>
+  <a href="#validation" style="--i:6">Validation</a>
+  <a href="pop.html" style="--i:7">Mini Game</a>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-media" aria-hidden="true">
+      <picture>
+        <source srcset="assets/hero-bubble-wrap.webp" type="image/webp">
+        <img class="hero-photo" src="assets/hero-bubble-wrap.jpg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="hero-scrim"></span>
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    </div>
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <span class="stage-chip hero-chip"><span class="pulse-dot" aria-hidden="true"></span>REUSE-LED MODULAR PANELS</span>
+        <h1 class="hero-title" id="heroTitle"><span class="word"><span style="--i:0">Packaging</span></span> <span class="word"><span style="--i:1">waste,</span></span> <span class="word"><span class="accent" style="--i:2">re-formed.</span></span></h1>
+        <p class="hero-sub hero-fade" style="--d:0ms">BubbleBricks explores modular interior panels made from selected, recovered bubble wrap, built around testing, not claims.</p>
+        <div class="cta-row hero-fade" style="--d:80ms">
+          <a class="btn btn-primary magnetic" href="#model">
+            See the pilot model
+            <span class="bubble btn-bubble" aria-hidden="true"></span>
+          </a>
+          <a class="btn btn-ghost" href="#estimator">Size a wall</a>
+        </div>
+      </div>
+    </div>
+    <span class="hero-rail" aria-hidden="true">Material study 01 — clear bubble wrap</span>
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="bubble scroll-bubble"></span>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <section class="section" id="problem" aria-labelledby="problemTitle">
+    <div class="container">
+      <div class="section-head section-head--solo">
+        <div>
+          <span class="section-label reveal"><span>01 / THE PROBLEM</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="problemTitle">Two everyday challenges. One material opportunity.</h2>
+        </div>
+      </div>
+
+      <div class="problem-grid">
+        <article class="problem-card glass glass--scrim reveal" style="--d:0ms">
+          <span class="ghost-num" aria-hidden="true">01</span>
+          <h3>PACKAGING WASTE</h3>
+          <p>Bubble wrap protects products during delivery. After use, it can become difficult-to-recover mixed packaging waste.</p>
+        </article>
+        <article class="problem-card glass glass--scrim reveal" style="--d:80ms">
+          <span class="ghost-num" aria-hidden="true">02</span>
+          <h3>INDOOR SOUND</h3>
+          <p>Classrooms, offices and studios can experience echo and reverberation. The right treatment depends on room conditions.</p>
+        </article>
+      </div>
+
+      <div class="stat-block" id="problemStat">
+        <span class="stat-rule" aria-hidden="true"></span>
+        <div class="stat-figure" aria-hidden="true">
+          <div class="stat-number" id="statNumber" data-count="41.36" data-decimals="2">0.00</div>
+          <span class="stat-unit">lakh</span>
+        </div>
+        <span class="sr-only">41.36 lakh</span>
+        <p class="stat-label">tonnes: India reported plastic waste, FY 2022-23.</p>
+        <p class="stat-caveat">All plastic categories, not bubble wrap alone.</p>
+        <p class="stat-source">Source: MoEFCC reply to Lok Sabha Question 5020, 23 Mar 2026; based on SPCB/PCC data reported to CPCB. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244106" target="_blank" rel="noopener noreferrer">pib.gov.in/PressReleasePage.aspx?PRID=2244106</a></p>
+      </div>
+
+      <p class="problem-question glass glass--scrim reveal">Can suitable recovered packaging become a useful modular interior panel?</p>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solutionTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-label reveal"><span>02 / THE SOLUTION</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="solutionTitle">A reuse-led panel system, built around testing.</h2>
+        </div>
+        <p class="section-aside reveal" style="--d:80ms">Three principles hold the system together: repeatable units, recovered material, and an open validation plan.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar glass glass--scrim reveal tilt" style="--d:0ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <svg class="pillar-icon" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="17" fill="rgba(168,237,245,.08)" stroke="currentColor" stroke-width="1.2"></circle>
+            <circle cx="20" cy="20" r="4" fill="currentColor" opacity=".55"></circle>
+            <circle cx="33" cy="32" r="2.4" fill="currentColor" opacity=".35"></circle>
+          </svg>
+          <h3>MODULAR</h3>
+          <p>Repeatable units for flexible layouts.</p>
+        </article>
+
+        <article class="pillar glass glass--scrim reveal tilt" style="--d:70ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <svg class="pillar-icon" viewBox="0 0 52 52" aria-hidden="true">
+            <path d="M12 31c0-9 6-16 15-16 5 0 9 2 12 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M35 15l5 6-8 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M40 24c0 9-6 16-15 16-5 0-9-2-12-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M17 40l-5-6 8-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <h3>REUSE-LED</h3>
+          <p>Uses selected recovered packaging.</p>
+        </article>
+
+        <article class="pillar glass glass--scrim reveal tilt" style="--d:140ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <svg class="pillar-icon" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="18" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 6"></circle>
+            <path d="M18 26l5.5 5.5L35 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <h3>TEST-FIRST</h3>
+          <p>No unverified acoustic or safety claims.</p>
+        </article>
+      </div>
+
+      <div class="flow-pin" id="flowPin">
+        <div class="flow-inner">
+          <div class="flow-head">
+            <div>
+              <span class="eyebrow">PROPOSED WORKFLOW</span>
+            </div>
+            <p class="flow-legend"><strong>Lane A</strong> material journey · <strong>Lane B</strong> validation gate</p>
+          </div>
+          <div class="flow-viewport" id="flowViewport">
+            <div class="flow-track" id="flowTrack">
+              <svg class="flow-line-svg" id="flowLineSvg" aria-hidden="true">
+                <defs>
+                  <mask id="flowRevealMask" maskUnits="userSpaceOnUse">
+                    <path id="flowMaskPath" fill="none" stroke="#fff" stroke-width="8"></path>
+                  </mask>
+                </defs>
+                <path class="flow-line-base" id="flowBasePath" d="M0 3 H100"></path>
+                <path class="flow-line-draw" id="flowDrawPath" mask="url(#flowRevealMask)" d="M0 3 H100"></path>
+              </svg>
+
+              <article class="flow-node glass glass--scrim" data-step="1">
+                <div class="flow-step"><span>01</span><span class="chip">QUEUED</span></div>
+                <h3>RECOVER</h3>
+                <p>Collect suitable used bubble wrap from packaging shops and warehouses.</p>
+                <div class="flow-gate"><span>LANE B · SOURCE QUALITY CHECK</span><span class="chip">QUEUED</span></div>
+              </article>
+
+              <article class="flow-node glass glass--scrim" data-step="2">
+                <div class="flow-step"><span>02</span><span class="chip">QUEUED</span></div>
+                <h3>SORT</h3>
+                <p>Reject damaged or contaminated material.</p>
+                <div class="flow-gate"><span>LANE B · CONTAMINATION GATE</span><span class="chip">QUEUED</span></div>
+              </article>
+
+              <article class="flow-node glass glass--scrim" data-step="3">
+                <div class="flow-step"><span>03</span><span class="chip">QUEUED</span></div>
+                <h3>PREPARE</h3>
+                <p>Clean and prepare selected wrap.</p>
+                <div class="flow-gate"><span>LANE B · CLEANLINESS AND HANDLING CHECK</span><span class="chip">QUEUED</span></div>
+              </article>
+
+              <article class="flow-node glass glass--scrim" data-step="4">
+                <div class="flow-step"><span>04</span><span class="chip">QUEUED</span></div>
+                <h3>FORM</h3>
+                <p>Proposed: combine selected wrap with a backing or binder, then build small panel prototypes.</p>
+                <div class="flow-gate"><span>LANE B · PROTOTYPE BUILD CHECK</span><span class="chip">QUEUED</span></div>
+              </article>
+
+              <article class="flow-node flow-node--validate glass glass--scrim" data-step="5">
+                <div class="flow-step"><span>05</span><span class="chip chip--active">IN PROGRESS</span></div>
+                <h3>VALIDATE</h3>
+                <p>Acoustics, fire behaviour and durability will be assessed at the proposed test stage.</p>
+                <div class="flow-gate"><span>LANE B · TEST RESULTS GATE</span><span class="chip chip--active">IN PROGRESS</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-label reveal"><span>03 / PROCESS</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="processTitle">From collection to a pilot-ready prototype.</h2>
+        </div>
+        <p class="section-aside reveal" style="--d:80ms">A simple workflow keeps material quality and safety checks visible at every stage.</p>
+      </div>
+
+      <div class="process-rows">
+        <article class="process-row reveal">
+          <div class="process-gate">
+            <span class="process-gate-name">01 · SOURCE</span>
+            <span class="chip">QUEUED</span>
+            <span class="process-gate-note">Source quality check</span>
+          </div>
+          <div class="process-card glass glass--scrim">
+            <div class="process-card-head"><span class="process-index">01</span><h3>RECOVER</h3></div>
+            <p>Suitable used bubble wrap will be collected from packaging shops and warehouses for the proposed pilot.</p>
+            <p class="gate-line">Lane B gate: source quality check. QUEUED.</p>
+          </div>
+        </article>
+
+        <article class="process-row reveal">
+          <div class="process-gate">
+            <span class="process-gate-name">02 · SORT</span>
+            <span class="chip">QUEUED</span>
+            <span class="process-gate-note">Contamination gate</span>
+          </div>
+          <div class="process-card glass glass--scrim">
+            <div class="process-card-head"><span class="process-index">02</span><h3>SORT</h3></div>
+            <p>Damaged or contaminated material will be rejected before preparation.</p>
+            <p class="gate-line">Lane B gate: contamination gate. QUEUED.</p>
+          </div>
+        </article>
+
+        <article class="process-row reveal">
+          <div class="process-gate">
+            <span class="process-gate-name">03 · PREPARE</span>
+            <span class="chip">QUEUED</span>
+            <span class="process-gate-note">Cleanliness and handling check</span>
+          </div>
+          <div class="process-card glass glass--scrim">
+            <div class="process-card-head"><span class="process-index">03</span><h3>PREPARE</h3></div>
+            <p>Selected wrap will be cleaned and prepared for prototype work.</p>
+            <p class="gate-line">Lane B gate: cleanliness and handling check. QUEUED.</p>
+          </div>
+        </article>
+
+        <article class="process-row reveal">
+          <div class="process-gate">
+            <span class="process-gate-name">04 · PROTOTYPE</span>
+            <span class="chip">QUEUED</span>
+            <span class="process-gate-note">Prototype build check</span>
+          </div>
+          <div class="process-card glass glass--scrim">
+            <div class="process-card-head"><span class="process-index">04</span><h3>FORM</h3></div>
+            <p>Selected wrap will be combined with a backing or binder proposed for testing, then formed into small panel prototypes.</p>
+            <p class="gate-line">Lane B gate: prototype build check. QUEUED.</p>
+          </div>
+        </article>
+
+        <article class="process-row reveal">
+          <div class="process-gate">
+            <span class="process-gate-name">05 · TEST</span>
+            <span class="chip chip--active">IN PROGRESS</span>
+            <span class="process-gate-note">Test results gate</span>
+          </div>
+          <div class="process-card glass glass--scrim">
+            <div class="process-card-head"><span class="process-index">05</span><h3>VALIDATE</h3></div>
+            <p>Acoustics, fire behaviour and durability will be assessed through a planned test programme.</p>
+            <p class="gate-line">Lane B gate: test results gate. IN PROGRESS.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="next-step">
+        <span class="eyebrow">PLANNED NEXT STEP</span>
+        <p>Build small samples and compare material, acoustic and safety test results before customer installation.</p>
+      </div>
+
+      <div class="egg" aria-hidden="true">
+        <div class="egg-grid" id="eggGrid"></div>
+        <div class="egg-copy">
+          <span class="egg-label">pop one</span>
+          <p class="egg-count" id="eggCount">0 / 40: we know, it's satisfying.</p>
+          <a class="btn btn-ghost" href="pop.html" style="margin-top: 12px;">Play mini game</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Material study">
+    <figure class="band-figure">
+      <picture>
+        <source srcset="assets/band-bubble-wrap.webp" type="image/webp">
+        <img class="band-photo" src="assets/band-bubble-wrap.jpg" alt="Macro view of clear bubble wrap and its air pockets." width="1600" height="695" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="band-caption">
+        <span class="band-tag">MATERIAL STUDY</span>
+        <p>Selected film will be inspected by hand before any panel work begins.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="model" aria-labelledby="modelTitle">
+    <div class="container">
+      <div class="section-head section-head--solo">
+        <div>
+          <span class="section-label reveal"><span>04 / PILOT MODEL</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="modelTitle">A simple direct-sale pilot model.</h2>
+        </div>
+      </div>
+
+      <p class="model-micro reveal">Illustrative monthly scenario from the existing BubbleBricks project deck. Assumptions, not actual results.</p>
+
+      <div class="model-tiles">
+        <div class="model-tile glass glass--solid reveal" style="--d:0ms">
+          <span class="eyebrow">Illustrative</span>
+          <span class="model-tile-value">100</span>
+          <span class="model-tile-label">panels per month</span>
+        </div>
+        <div class="model-tile glass glass--solid reveal" style="--d:60ms">
+          <span class="eyebrow">Illustrative</span>
+          <span class="model-tile-value">₹750</span>
+          <span class="model-tile-label">selling price per panel</span>
+        </div>
+        <div class="model-tile glass glass--solid reveal" style="--d:120ms">
+          <span class="eyebrow">Illustrative</span>
+          <span class="model-tile-value">₹450</span>
+          <span class="model-tile-label">variable cost per panel</span>
+        </div>
+        <div class="model-tile glass glass--solid reveal" style="--d:180ms">
+          <span class="eyebrow">Illustrative</span>
+          <span class="model-tile-value">₹15,000</span>
+          <span class="model-tile-label">fixed costs per month</span>
+        </div>
+      </div>
+
+      <div class="model-grid">
+        <div class="econ-console glass glass--scrim reveal" id="econConsole">
+          <div class="econ-top">
+            <label for="econRange">Panels per month</label>
+            <output class="econ-value" id="econPanelsOut" for="econRange">100</output>
+          </div>
+          <input class="econ-range" id="econRange" type="range" min="0" max="200" step="5" value="100" aria-describedby="econReadout">
+          <div class="econ-chart" id="econChart">
+            <div class="econ-axis" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span></div>
+            <div class="econ-row">
+              <span class="econ-row-label">Revenue</span>
+              <span class="econ-row-track"><span class="econ-row-fill econ-row-fill--revenue" id="barRevenue" style="--bar:0"></span></span>
+              <span class="econ-row-value" id="valRevenue">₹75,000</span>
+            </div>
+            <div class="econ-row">
+              <span class="econ-row-label">Variable cost</span>
+              <span class="econ-row-track"><span class="econ-row-fill econ-row-fill--variable" id="barVariable" style="--bar:0"></span></span>
+              <span class="econ-row-value" id="valVariable">₹45,000</span>
+            </div>
+            <div class="econ-row">
+              <span class="econ-row-label">Fixed cost</span>
+              <span class="econ-row-track"><span class="econ-row-fill econ-row-fill--fixed" id="barFixed" style="--bar:0.1"></span></span>
+              <span class="econ-row-value" id="valFixed">₹15,000</span>
+            </div>
+            <div class="be-marker" id="beMarker"><span>BREAK-EVEN · 50 PANELS / MONTH</span></div>
+          </div>
+          <p class="econ-readout" id="econReadout" aria-live="polite">100 panels → ₹75,000 revenue − ₹45,000 variable − ₹15,000 fixed = ₹15,000 operating surplus</p>
+          <p class="econ-footnote">Illustrative: 100 × ₹750 = ₹75,000 revenue; 100 × ₹450 = ₹45,000 variable cost; less ₹15,000 fixed costs.</p>
+        </div>
+
+        <div>
+          <div class="surplus-panel glass glass--scrim reveal" id="surplusPanel" style="--d:80ms">
+            <span class="surplus-label" id="surplusLabel">OPERATING SURPLUS</span>
+            <strong class="surplus-value" id="surplusValue">₹15,000</strong>
+            <div class="composition">
+              <p class="composition-title">Cost composition</p>
+              <div class="comp-track" id="compTrack" aria-hidden="true" style="--v:0.6; --f:0.2">
+                <span class="comp-seg comp-seg--variable" id="compVariable" style="--v:0.6"></span>
+                <span class="comp-seg comp-seg--fixed" id="compFixed" style="--f:0.2"></span>
+              </div>
+              <div class="comp-legend">
+                <span><span><i class="comp-swatch comp-swatch--revenue"></i>Revenue <b id="compRevenue">₹75,000</b></span><span>illustrative</span></span>
+                <span><span><i class="comp-swatch comp-swatch--variable"></i>Variable <b id="compVarValue">₹45,000</b></span><span>illustrative</span></span>
+                <span><span><i class="comp-swatch comp-swatch--fixed"></i>Fixed <b id="compFixedValue">₹15,000</b></span><span>illustrative</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="estimator" aria-labelledby="estimatorTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-label reveal"><span>05 / PILOT ESTIMATOR</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="estimatorTitle">Size a pilot wall.</h2>
+        </div>
+        <p class="section-aside reveal" style="--d:80ms">A lab console for an illustrative wall estimate. Every figure is an assumption, not a commercial offer.</p>
+      </div>
+
+      <div class="estimator-grid">
+        <div class="estimator-panel glass glass--scrim reveal">
+          <h3>Wall inputs</h3>
+
+          <fieldset class="field-group">
+            <legend class="field-label">Wall shape</legend>
+            <div class="radio-row">
+              <label class="radio-option">
+                <input type="radio" name="wallShape" id="shapeSquare" value="square">
+                <span>Square: perimeter = 4 √area</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="wallShape" id="shapeCustom" value="custom" checked>
+                <span>Custom: width × height</span>
+              </label>
+            </div>
+            <div class="custom-dims" id="customDims">
+              <label class="num-field">
+                <span>Width (m)</span>
+                <input class="num-input" id="widthInput" type="number" min="0.5" step="0.1" value="4" inputmode="decimal">
+              </label>
+              <label class="num-field">
+                <span>Height (m)</span>
+                <input class="num-input" id="heightInput" type="number" min="0.5" step="0.1" value="6" inputmode="decimal">
+              </label>
+            </div>
+            <div class="derived-row"><span>Area = width × height</span><output id="areaDerived" for="widthInput heightInput">24.0 m²</output></div>
+            <div class="derived-row"><span>Perimeter = 2 × (width + height)</span><output id="perimeterDerived" for="widthInput heightInput">20.0 m</output></div>
+            <p class="field-help">Perimeter is an estimate. Square-wall assumption unless custom dimensions are entered.</p>
+            <p class="field-error" id="areaError" role="status" hidden>Custom dimensions must produce an area between 1 and 60 m². The calculation is clamped to that range.</p>
+          </fieldset>
+
+          <div class="field-group">
+            <label class="field-label" for="areaRange">Wall area</label>
+            <input class="area-range" id="areaRange" type="range" min="1" max="60" step="0.5" value="24" disabled>
+            <div class="area-sync">
+              <input class="num-input" id="areaNumber" type="number" min="1" max="60" step="0.5" value="24" inputmode="decimal" aria-label="Wall area in square metres">
+              <span>m²</span>
+            </div>
+            <p class="field-help" id="areaHelp">In custom mode the area follows width × height. Switch to square mode to move the area slider.</p>
+          </div>
+
+          <fieldset class="field-group">
+            <legend class="field-label">Panel thickness</legend>
+            <div class="tier-grid" id="tierGrid">
+              <button class="tier-btn" type="button" data-tier="10" aria-pressed="false">
+                <span class="tier-name">10 mm</span>
+                <span class="tier-price">₹638 /u</span>
+                <span class="tier-total" id="tierTotal10">≈ ₹82,310</span>
+              </button>
+              <button class="tier-btn" type="button" data-tier="20" aria-pressed="true">
+                <span class="tier-name">20 mm</span>
+                <span class="tier-price">₹750 /u</span>
+                <span class="tier-total" id="tierTotal20">≈ ₹96,050</span>
+              </button>
+              <button class="tier-btn" type="button" data-tier="30" aria-pressed="false">
+                <span class="tier-name">30 mm</span>
+                <span class="tier-price">₹975 /u</span>
+                <span class="tier-total" id="tierTotal30">≈ ₹123,660</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label class="check-row">
+              <input type="checkbox" id="wasteToggle" checked>
+              <span>Include 8% cutting waste</span>
+            </label>
+          </div>
+
+          <div class="ref-block">
+            <div class="ref-mark" id="refMark" aria-hidden="true"></div>
+            <div class="ref-copy">
+              <span class="eyebrow">ESTIMATE REFERENCE</span>
+              <code class="ref-id" id="refId">BB-0000-00</code>
+              <p class="ref-note">Reference mark for this estimate. It is not a tracking system.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="estimate-card glass glass--scrim reveal" id="estimateCard" style="--d:80ms">
+          <div class="est-head">
+            <span class="est-kicker">ILLUSTRATIVE PILOT ESTIMATE</span>
+            <span class="est-date" id="estDate">Generated today · Asia/Kolkata</span>
+          </div>
+
+          <div class="bubble-grid" id="panelGrid" aria-hidden="true"></div>
+          <p class="est-count" id="panelCountLine">104 panels · 0.25 m² each</p>
+
+          <div class="est-lines">
+            <div class="est-line">
+              <span class="est-line-label">Panels<em id="panelsFormula">104 × ₹750</em></span>
+              <span class="est-line-value" id="panelsValue">₹78,000</span>
+            </div>
+            <div class="est-line">
+              <span class="est-line-label">Edge trim<em id="trimFormula">20.0 m × ₹95</em></span>
+              <span class="est-line-value" id="trimValue">₹1,900</span>
+            </div>
+            <div class="est-line">
+              <span class="est-line-label">Pilot handling and packing<em>Flat</em></span>
+              <span class="est-line-value" id="handlingValue">₹1,500</span>
+            </div>
+            <div class="est-line">
+              <span class="est-line-label">GST 18%<em>On subtotal</em></span>
+              <span class="est-line-value" id="gstValue">₹14,652</span>
+            </div>
+          </div>
+
+          <div class="est-total">
+            <span>Illustrative total</span>
+            <strong id="estTotal">₹96,050</strong>
+          </div>
+
+          <div class="est-actions">
+            <button class="btn btn-primary" id="downloadPdf" type="button">
+              Download PDF estimate
+              <span class="bubble btn-bubble" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="sr-only" id="pdfStatus" aria-live="polite"></p>
+
+          <p class="est-disclaimer">Estimated sizing and pricing based on standard panel specifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="teamTitle">
+    <div class="container">
+      <div class="section-head section-head--solo">
+        <div>
+          <span class="section-label reveal"><span>06 / TEAM</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="teamTitle">Five people, one material question.</h2>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card team-card--lead glass glass--solid glass--scrim reveal" style="--d:0ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="avatar avatar--lead"><img src="Garvit kumawat.jpeg" alt="Garvit Kumawat" loading="lazy"></div>
+          <div class="team-copy">
+            <h3>Garvit Kumawat</h3>
+            <p class="team-role">Project Director &amp; Team Lead</p>
+          </div>
+        </article>
+
+        <article class="team-card glass glass--solid glass--scrim reveal" style="--d:60ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="avatar"><img src="Akshit agarwal.jpeg" alt="Akshit Agarwal" loading="lazy"></div>
+          <div class="team-copy">
+            <h3>Akshit Agarwal</h3>
+            <p class="team-role">Research &amp; Innovation Lead</p>
+          </div>
+        </article>
+
+        <article class="team-card glass glass--solid glass--scrim reveal" style="--d:120ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="avatar"><img src="Dimpi arora.jpeg" alt="Dimpi Arora" loading="lazy"></div>
+          <div class="team-copy">
+            <h3>Dimpi Arora</h3>
+            <p class="team-role">Product Development Lead</p>
+          </div>
+        </article>
+
+        <article class="team-card glass glass--solid glass--scrim reveal" style="--d:180ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="avatar"><img src="Muskan rajput.jpeg" alt="Muskan Rajput" loading="lazy"></div>
+          <div class="team-copy">
+            <h3>Muskan Rajput</h3>
+            <p class="team-role">Marketing &amp; Brand Strategy Lead</p>
+          </div>
+        </article>
+
+        <article class="team-card glass glass--solid glass--scrim reveal" style="--d:240ms">
+          <span class="sheen" aria-hidden="true"></span>
+          <div class="avatar"><img src="Harshita jhangid.jpeg" alt="Harshita Jangid" loading="lazy"></div>
+          <div class="team-copy">
+            <h3>Harshita Jangid</h3>
+            <p class="team-role">Finance &amp; Operations Lead</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="validation" aria-labelledby="validationTitle">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-label reveal"><span>07 / NEXT VALIDATION</span><i class="section-rule" aria-hidden="true"></i></span>
+          <h2 class="reveal-head" id="validationTitle">What must be validated next.</h2>
+        </div>
+        <p class="section-aside reveal" style="--d:80ms">Five open questions. Each one stays open until a planned test programme produces evidence.</p>
+      </div>
+
+      <div class="validation-chips">
+        <span class="val-chip reveal" style="--d:0ms">Material formulation</span>
+        <span class="val-chip reveal" style="--d:70ms">Sound absorption</span>
+        <span class="val-chip reveal" style="--d:140ms">Fire behaviour</span>
+        <span class="val-chip reveal" style="--d:210ms">Durability</span>
+        <span class="val-chip reveal" style="--d:280ms">Safe installation</span>
+      </div>
+
+      <p class="validation-note reveal">Planned next step: build small samples and compare material, acoustic and safety test results before customer installation.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="BubbleBricks home">
+          <span class="wordmark-text" aria-hidden="true"><span class="wordmark-b">B</span>ubble<span class="wordmark-b">B</span>ricks</span>
+        </a>
+        <p class="footer-contact"><span class="eyebrow">CONTACT</span>garvit.26bcan0762@jecrcu.edu.in</p>
+        <p class="footer-note">Reuse-led modular interior panels made from selected, recovered bubble wrap.</p>
+      </div>
+
+      <div class="footer-sources">
+        <h3>Sources</h3>
+        <p>Plastic waste figure: MoEFCC reply to Lok Sabha Question 5020, 23 Mar 2026; based on SPCB/PCC data reported to CPCB. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244106" target="_blank" rel="noopener noreferrer">pib.gov.in/PressReleasePage.aspx?PRID=2244106</a> The figure covers all plastic categories, not bubble wrap alone.</p>
+        <p>Photography: “Square-shaped bubble wrap” by Easysayg, CC BY-SA 4.0, and “Bubble-wrap closeup” by Juliancolton, public domain, both via Wikimedia Commons.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top bubble" id="backTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Infinite Bubble Wrap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: MuseoModerno, cursive, system-ui, sans-serif;
+    color: rgba(0, 0, 0, .7);
+    text-shadow: 0 1px #fff;
+    background-color: #d8eefb;
+    background-image: radial-gradient(circle at 50% -10%, #f2fbff 0%, #d8eefb 45%, #b7dcef 100%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  
+  #game {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  #toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    font-size: 14px;
+    letter-spacing: .3px;
+  }
+
+  #toolbar button {
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.08), inset 0 0 0 1px rgba(255,255,255,.8);
+    transition: transform .08s ease, box-shadow .15s ease;
+  }
+  #toolbar button:hover { box-shadow: 0 2px 4px rgba(0,0,0,.16), 0 4px 14px rgba(0,0,0,.12); }
+  #toolbar button:active { transform: scale(.95); }
+
+  
+  #scroller {
+    flex: 1 1 auto;
+    position: relative;
+    overflow: auto;
+    touch-action: manipulation;
+    -webkit-overflow-scrolling: touch;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  #sheet {
+    position: relative;
+    width: 4000000px;      
+    height: 4000000px;
+  }
+
+  
+  .bubble {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 99999px;
+    overflow: hidden;
+    background: transparent no-repeat center;
+    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='72%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23e9f7ff' stop-opacity='.75'/%3E%3Cstop offset='100%25' stop-color='%23bfe0f2' stop-opacity='.35'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='25' cy='25' r='24' fill='url(%23g)'/%3E%3Cellipse cx='15' cy='13' rx='8' ry='5' fill='%23ffffff' opacity='.9' transform='rotate(-30 15 13)'/%3E%3C/svg%3E");
+    box-shadow:
+      inset 0 0 6px #fff,
+      2px 2px 4px #fff,
+      4px 4px 12px rgba(0, 0, 0, .25);
+  }
+
+  
+  .bubble.pop {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='22' fill='%23ffffff' opacity='.45'/%3E%3Cpath d='M13 17C16 13 20 11 25 10' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M9 20C14 15 20 12 27 12M31 37C36 34 39 29 40 24M14 36C18 39 23 40 27 40' fill='none' stroke='%23000000' stroke-opacity='.06' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    box-shadow:
+      inset 0 0 4px rgba(0, 0, 0, .07),
+      1px 1px 3px rgba(0, 0, 0, .12);
+  }
+
+  
+  .bubble.pop.just {
+    animation: popAnim .26s cubic-bezier(.3, 1.4, .5, 1);
+  }
+
+  @keyframes popAnim {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(.80); }
+    70%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div id="toolbar">
+    <span id="counter">0 popped</span>
+    <button id="reset" type="button">New sheet</button>
+  </div>
+
+  <div id="scroller">
+    <div id="sheet"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const scroller = document.getElementById('scroller');
+  const sheet    = document.getElementById('sheet');
+  const counter  = document.getElementById('counter');
+  const resetBtn = document.getElementById('reset');
+
+  
+  const BUBBLE = 50;
+  const MARGIN = 2;
+  const CELL   = BUBBLE + MARGIN * 2;   
+  const SHEET  = 4000000;               
+
+  
+  const live   = new Map();   
+  const popped = new Set();   
+  let poppedCount = 0;
+
+  const key = (c, r) => c + ',' + r;
+
+  
+  let audioCtx = null;
+
+  function getCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playPop() {
+    const ctx = getCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+
+    
+    const len  = Math.floor(ctx.sampleRate * 0.06);
+    const buf  = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 700;
+
+    const g1 = ctx.createGain();
+    g1.gain.value = 0.45;
+
+    src.connect(hp).connect(g1).connect(ctx.destination);
+    src.start(t);
+
+    
+    const f0  = 480 + Math.random() * 260;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(f0 * 0.25, t + 0.07);
+
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.30, t + 0.004);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+
+    osc.connect(g2).connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.1);
+  }
+
+  
+  function render() {
+    const sl = scroller.scrollLeft;
+    const st = scroller.scrollTop;
+    const vw = scroller.clientWidth;
+    const vh = scroller.clientHeight;
+
+    
+    const c0 = Math.floor(sl / CELL) - 1;
+    const c1 = Math.ceil((sl + vw) / CELL) + 1;
+    const r0 = Math.floor(st / CELL) - 1;
+    const r1 = Math.ceil((st + vh) / CELL) + 1;
+
+    
+    for (const [k, el] of live) {
+      if (el._c < c0 || el._c > c1 || el._r < r0 || el._r > r1) {
+        el.remove();
+        live.delete(k);
+      }
+    }
+
+    
+    const frag = document.createDocumentFragment();
+    let created = 0;
+
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const k = key(c, r);
+        if (live.has(k)) continue;
+
+        const el = document.createElement('div');
+        el.className = 'bubble' + (popped.has(k) ? ' pop' : '');
+        el.style.left = (c * CELL + MARGIN) + 'px';
+        el.style.top  = (r * CELL + MARGIN) + 'px';
+        el.dataset.k  = k;
+        el._c = c;
+        el._r = r;
+
+        frag.appendChild(el);
+        live.set(k, el);
+        created++;
+      }
+    }
+    if (created) sheet.appendChild(frag);
+  }
+
+  
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      render();
+      ticking = false;
+    });
+  }
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+
+  
+  function popElement(el) {
+    if (!el || el.classList.contains('pop')) return;
+    el.classList.add('pop', 'just');
+    popped.add(el.dataset.k);
+    poppedCount++;
+    counter.textContent = poppedCount + ' popped';
+    playPop();
+    setTimeout(() => el.classList.remove('just'), 300);
+  }
+
+  function popAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    const b  = el && el.closest ? el.closest('.bubble') : null;
+    popElement(b);
+  }
+
+  
+  let lastPt = null;
+  function popAlong(x, y) {
+    if (lastPt) {
+      const dx = x - lastPt.x;
+      const dy = y - lastPt.y;
+      const steps = Math.min(8, Math.ceil(Math.hypot(dx, dy) / (CELL / 2)));
+      for (let i = 1; i <= steps; i++) {
+        popAt(lastPt.x + dx * i / steps, lastPt.y + dy * i / steps);
+      }
+    } else {
+      popAt(x, y);
+    }
+    lastPt = { x, y };
+  }
+
+  
+  let ptr = null;
+
+  scroller.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') {
+      if (e.button !== 0) return;
+      e.preventDefault();               
+      lastPt = null;
+      popAt(e.clientX, e.clientY);
+      ptr = { type: 'mouse', id: e.pointerId };
+    } else {
+      
+      ptr = { type: 'touch', id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!ptr || e.pointerId !== ptr.id) return;
+
+    if (ptr.type === 'mouse') {
+      popAlong(e.clientX, e.clientY);
+    } else {
+      const dx = e.clientX - ptr.x;
+      const dy = e.clientY - ptr.y;
+      if (dx * dx + dy * dy > 100) ptr.moved = true;   
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!ptr || e.pointerId !== ptr.id) return;
+    if (ptr.type === 'touch' && !ptr.moved) {
+      popAt(e.clientX, e.clientY);       
+    }
+    ptr = null;
+    lastPt = null;
+  });
+
+  window.addEventListener('pointercancel', (e) => {
+    if (ptr && e.pointerId === ptr.id) {
+      ptr = null;
+      lastPt = null;
+    }
+  });
+
+  
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return;
+    e.preventDefault();
+    const next = sheet.querySelector('.bubble:not(.pop)');
+    popElement(next);
+  });
+
+  
+  resetBtn.addEventListener('click', () => {
+    popped.clear();
+    poppedCount = 0;
+    counter.textContent = '0 popped';
+    for (const el of live.values()) el.classList.remove('pop', 'just');
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 150);
+  });
+
+  function init() {
+    
+    scroller.scrollLeft = (SHEET - scroller.clientWidth) / 2;
+    scroller.scrollTop  = (SHEET - scroller.clientHeight) / 2;
+    render();
+  }
+
+  requestAnimationFrame(init);
+})();
+</script>
+</body>
+</html>
